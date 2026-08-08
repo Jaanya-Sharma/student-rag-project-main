@@ -31,7 +31,7 @@ from vector_store import add_documents, query_similar
 from data_loader import get_documents, generate_ids
 from conversation import ConversationHistory
 from security import validate_input, sanitize_input
-from monitoring import check_hallucination, calculate_confidence
+from monitoring import check_hallucination, calculate_confidence, log_monitoring_event
 from filters import filter_by_threshold, has_relevant_results, get_fallback_response, handle_api_error
 from workflow import rewrite_query
 
@@ -180,6 +180,7 @@ def run_rag(query, conversation_history=None):
 
     confidence = calculate_confidence(distances)
     grounding = check_hallucination(answer, documents)
+    log_monitoring_event(query, answer, documents, distances, confidence, grounding)
 
     if conversation_history is not None:
         conversation_history.add_message("user", query)

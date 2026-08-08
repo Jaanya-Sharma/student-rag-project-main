@@ -48,3 +48,15 @@ TEMPERATURE = 0.2
 # How many recent messages to include in the conversation history.
 # Keeping only the last 10 turns prevents the context from growing too large.
 MAX_HISTORY_TURNS = 10
+
+# --- Hallucination Monitoring Settings ---
+# Directory for structured monitoring logs and baseline metrics.
+MONITORING_LOG_DIR = "logs"
+
+# Minimum cosine similarity between the answer and source documents.
+# Scores below this threshold suggest the answer may not be grounded in context.
+ANSWER_SIMILARITY_THRESHOLD = 0.45
+
+# When LLM-as-judge and similarity scoring disagree, use this combined threshold
+# to decide whether to escalate the warning level.
+SIMILARITY_WARNING_THRESHOLD = 0.35

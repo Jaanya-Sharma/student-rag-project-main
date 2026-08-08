@@ -93,6 +93,7 @@ The app opens in your browser at `http://localhost:8501`.
 | `conversation.py` | Conversation history (Week 11) |
 | `security.py` | Input validation and security (Week 12) |
 | `monitoring.py` | Hallucination detection (Week 13) |
+| `HALLUCINATION_MONITORING.md` | Hallucination monitoring approach, logging, and baseline metrics |
 | `filters.py` | Similarity filtering and fallbacks (Week 14) |
 | `workflow.py` | Query rewriting and multi-hop retrieval (Week 15) |
 

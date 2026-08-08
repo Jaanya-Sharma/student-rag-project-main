@@ -113,7 +113,7 @@ for message in st.session_state.chat_messages:
                     st.divider()
 
             # Show confidence and grounding side by side
-            col1, col2 = st.columns(2)
+            col1, col2, col3 = st.columns(3)
             with col1:
                 confidence = message.get("confidence", 0)
                 color = "green" if confidence > 0.6 else "orange" if confidence > 0.3 else "red"
@@ -127,6 +127,11 @@ for message in st.session_state.chat_messages:
                     st.markdown("**Grounding:** :orange[Partial ⚠]")
                 elif verdict == "HALLUCINATED":
                     st.markdown("**Grounding:** :red[May hallucinate ✗]")
+            with col3:
+                grounding = message.get("grounding", {})
+                max_sim = grounding.get("similarity", {}).get("max_similarity", 0.0)
+                sim_color = "green" if max_sim >= 0.45 else "orange" if max_sim >= 0.35 else "red"
+                st.markdown(f"**Answer similarity:** :{sim_color}[{max_sim:.2f}]")
 
             # Show warning if grounding check raised a concern
             warning = grounding.get("warning", "")
@@ -169,7 +174,7 @@ if query:
 
         # Display confidence and grounding for successful responses
         if not result["error"] and result["sources"]:
-            col1, col2 = st.columns(2)
+            col1, col2, col3 = st.columns(3)
             with col1:
                 confidence = result["confidence"]
                 color = "green" if confidence > 0.6 else "orange" if confidence > 0.3 else "red"
@@ -183,6 +188,10 @@ if query:
                     st.markdown("**Grounding:** :orange[Partial ⚠]")
                 elif verdict == "HALLUCINATED":
                     st.markdown("**Grounding:** :red[May hallucinate ✗]")
+            with col3:
+                max_sim = grounding.get("similarity", {}).get("max_similarity", 0.0)
+                sim_color = "green" if max_sim >= 0.45 else "orange" if max_sim >= 0.35 else "red"
+                st.markdown(f"**Answer similarity:** :{sim_color}[{max_sim:.2f}]")
 
             warning = grounding.get("warning", "")
             if warning:
